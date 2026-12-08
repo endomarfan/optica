@@ -14,5 +14,6 @@
 *.log
 node_modules/
 /.claude/
+/AGENTS.md
 /docs/repo-reset-plan.md
 *~
