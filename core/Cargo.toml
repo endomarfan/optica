@@ -1,0 +1,42 @@
+[package]
+name = "optica-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Production-grade JPEG, PNG, WebP, AVIF, and HEIC-input optimization engine in Rust"
+
+[features]
+default = ["png", "jpeg", "webp", "avif", "heic"]
+png = ["oxipng", "imagequant", "png-crate", "image/png"]
+jpeg = ["mozjpeg", "image/jpeg"]
+webp = ["dep:webp", "image/webp"]
+# System libdav1d (pkg-config; bundled nasm build possible) required at build/link time for AVIF decode.
+avif = ["dep:ravif", "dep:rgb", "dep:imgref", "image/avif-native"]
+# System libheif (+ libde265) required at build/link time.
+heic = ["dep:libheif-rs"]
+
+[dependencies]
+image = { workspace = true }
+thiserror.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+rayon = { workspace = true }
+
+oxipng = { version = "10.1", optional = true }
+imagequant = { version = "4.4", optional = true }
+png-crate = { package = "png", version = "0.17", optional = true }
+mozjpeg = { version = "0.10", optional = true }
+webp = { version = "0.3", optional = true }
+# default-features off: rav1e "asm" needs system nasm; pure-Rust encode is fine.
+ravif = { version = "0.13", optional = true, default-features = false, features = ["threading"] }
+rgb = { version = "0.8", optional = true }
+imgref = { version = "1.11", optional = true }
+libheif-rs = { version = "2.7", optional = true, default-features = false, features = ["v1_17"] }
+
+[dev-dependencies]
+criterion.workspace = true
+tempfile.workspace = true

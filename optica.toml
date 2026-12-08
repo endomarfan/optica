@@ -1,0 +1,58 @@
+# Quality-first defaults (size still strong via mozjpeg/libwebp).
+# Drop quality to 65–70 for smaller files; raise to 85–90 for archive.
+# Defaults tuned on a local Nikon D5100 JPEG album; see the album_tune binary.
+quality = 75
+threads = 8
+default_output = "auto"
+# Keep metadata on the original-byte fallback and in oxipng where present.
+# Re-encodes do not copy EXIF or ICC profiles.
+preserve_metadata = false
+# TinyPNG-style: search quality so files stay small without looking bad.
+smart = true
+# Apple / ISO gain-map HDR: auto | passthrough | reencode | sdr
+# auto = SDR convert (HEIC→JPEG/…) until reencode ships; passthrough keeps HDR bytes
+hdr = "auto"
+# max_edge = 1920   # resize longest side (not quality!)
+
+[png]
+mode = "visually_lossless"
+adaptive_filtering = true
+palette_reduction = true
+alpha_optimization = true
+zlib_optimization = true
+oxipng_level = 4
+# Palette only for flat UI/logos (ContentKind::Graphic). Photos / vivid gradients
+# stay full-color oxipng — imagequant greys skin/sky.
+quantize = true
+quant_quality_min = 90
+quant_quality_max = 99
+quant_speed = 1
+# Mild dither reduces banding on icons without heavy noise.
+quant_dither = 0.5
+
+[jpeg]
+mode = "visually_lossless"
+progressive = true
+optimize_huffman = true
+optimize_scans = true
+use_scans_in_trellis = true
+# auto: 4:4:4 q≥88 / graphics; 4:2:2 photos (always if color-critical); 4:2:0 only low-q greyish
+chroma_subsampling = "auto"
+content_aware = true
+# two_pass off by default: greys skin/sky on camera photos for ~10% size
+two_pass = false
+two_pass_step = 4
+
+[webp]
+mode = "visually_lossless"
+alpha_optimization = true
+method = 4
+exact = true
+# photo quality is biased +5 vs UI scale; full-res 2-pass is slow
+two_pass = false
+two_pass_step = 4
+
+[avif]
+mode = "visually_lossless"
+speed = 6
+color_depth = 8

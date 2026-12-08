@@ -1,0 +1,24 @@
+[package]
+name = "optica-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "HTTP API server for optica — production-grade image optimization"
+
+[dependencies]
+optica-core = { path = "../core" }
+axum.workspace = true
+tokio.workspace = true
+tower-http = { workspace = true, features = ["cors", "fs", "trace"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+mime_guess.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tower = { workspace = true, features = ["util"] }
+http-body-util = "0.1"

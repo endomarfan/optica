@@ -1,0 +1,9 @@
+.git
+.claude
+target
+dist
+node_modules
+.env*
+docs/repo-reset-plan.md
+out
+tmp
