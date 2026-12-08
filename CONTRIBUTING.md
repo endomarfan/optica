@@ -2,6 +2,8 @@
 
 Thanks for improving Optica. Changes land through pull requests only; do not commit directly to `main`.
 
+See [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
 ## Workflow
 
 1. Create a topic branch using the change type:
