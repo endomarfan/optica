@@ -2,8 +2,6 @@
 
 [Русский](README.ru.md) | **English**
 
-<img src="assets/optica.svg" width="140" alt="Optica logo" />
-
 # Optica
 
 **Local image optimizer — JPEG, PNG, WebP and AVIF output, with HEIC input.**
