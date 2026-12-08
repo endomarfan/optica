@@ -39,7 +39,7 @@ Optica оптимизирует изображения на вашей маши�
 
 ```bash
 sudo apt-get update
-sudo apt-get install build-essential cmake pkg-config nasm libheif-dev libdav1d-dev
+sudo apt-get install build-essential cmake pkg-config nasm libheif-dev libdav1d-dev libheif-plugin-libde265
 ```
 
 ### Arch Linux

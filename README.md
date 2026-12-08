@@ -39,7 +39,7 @@ The full build needs libheif 1.17 or newer and dav1d 1.3 or newer for HEIC and A
 
 ```bash
 sudo apt-get update
-sudo apt-get install build-essential cmake pkg-config nasm libheif-dev libdav1d-dev
+sudo apt-get install build-essential cmake pkg-config nasm libheif-dev libdav1d-dev libheif-plugin-libde265
 ```
 
 ### Arch Linux
